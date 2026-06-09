@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced Writing Exercise 1</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+padding:20px;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+h1{
+text-align:center;
+color:#0a66c2;
+}
+
+.exercise{
+display:none;
+}
+
+.exercise.active{
+display:block;
+}
+
+.topic{
+font-size:26px;
+font-weight:bold;
+color:#0a66c2;
+margin-bottom:15px;
+}
+
+.guide{
+background:#eef5ff;
+padding:15px;
+border-radius:10px;
+line-height:1.8;
+margin-bottom:15px;
+}
+
+textarea{
+width:100%;
+height:300px;
+padding:15px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+box-sizing:border-box;
+}
+
+.nav-buttons{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#0a66c2;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#084d93;
+}
+
+.finish{
+display:none;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Advanced Writing Exercise 1</h1>
+
+<div class="card">
+
+<h3>📘 Problem–Solution Essay</h3>
+
+<p>
+Write an essay of approximately 150–200 words.
+Identify the problem, explain its causes and effects, and propose possible solutions.
+</p>
+
+<!-- SOAL 1 -->
+<div class="exercise active" id="q1">
+
+<h3>Exercise 1 of 6</h3>
+
+<div class="topic">
+Social Media Addiction Among Teenagers
+</div>
+
+<div class="guide">
+• What is the problem?<br>
+• Why does it happen?<br>
+• What are the effects on students?<br>
+• What solutions can reduce this problem?
+</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<div></div>
+<button onclick="next(1)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 2 -->
+<div class="exercise" id="q2">
+
+<h3>Exercise 2 of 6</h3>
+
+<div class="topic">
+Plastic Waste in Daily Life
+</div>
+
+<div class="guide">
+• Why is plastic waste a problem?<br>
+• How does it affect the environment?<br>
+• What can individuals and governments do?
+</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(2)">← Previous</button>
+<button onclick="next(2)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 3 -->
+<div class="exercise" id="q3">
+
+<h3>Exercise 3 of 6</h3>
+
+<div class="topic">
+Bullying in Schools
+</div>
+
+<div class="guide">
+• What causes bullying?<br>
+• How does it affect students?<br>
+• What can schools do to prevent it?
+</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(3)">← Previous</button>
+<button onclick="next(3)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 4 -->
+<div class="exercise" id="q4">
+
+<h3>Exercise 4 of 6</h3>
+
+<div class="topic">
+Lack of Physical Exercise
+</div>
+
+<div class="guide">
+• Why do many people exercise less today?<br>
+• What are the health consequences?<br>
+• How can people become more active?
+</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(4)">← Previous</button>
+<button onclick="next(4)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 5 -->
+<div class="exercise" id="q5">
+
+<h3>Exercise 5 of 6</h3>
+
+<div class="topic">
+Traffic Congestion in Cities
+</div>
+
+<div class="guide">
+• What causes traffic jams?<br>
+• How do they affect people's lives?<br>
+• Suggest possible solutions.
+</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(5)">← Previous</button>
+<button onclick="next(5)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 6 -->
+<div class="exercise" id="q6">
+
+<h3>Exercise 6 of 6</h3>
+
+<div class="topic">
+Students' Lack of Reading Habits
+</div>
+
+<div class="guide">
+• Why do students read less nowadays?<br>
+• What are the negative effects?<br>
+• How can schools and families encourage reading?
+</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(6)">← Previous</button>
+<button onclick="finishExercise()">Finish</button>
+</div>
+
+</div>
+
+<!-- FINISH -->
+<div class="finish" id="finish">
+
+<h2>🎉 Congratulations!</h2>
+
+<p>
+You have completed all Advanced Writing Exercises.
+</p>
+
+<p>
+You practiced identifying problems, analyzing causes, and proposing solutions.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function next(number){
+
+document.getElementById("q"+number)
+.classList.remove("active");
+
+document.getElementById("q"+(number+1))
+.classList.add("active");
+
+}
+
+function previous(number){
+
+document.getElementById("q"+number)
+.classList.remove("active");
+
+document.getElementById("q"+(number-1))
+.classList.add("active");
+
+}
+
+function finishExercise(){
+
+document.getElementById("q6")
+.classList.remove("active");
+
+document.getElementById("finish")
+.style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
